@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Added `Card` with `CardHeader`, `CardTitle`, `CardDescription`, `CardBody`, `CardFooter` and `CardMedia`: `outline`/`filled`/`elevated` appearances, semantic variants, `sm`/`md`/`lg` spacing shared by every section, polymorphic `as`, and `interactive` hover/focus styles.
 - Added `FormField`, `FieldHint`, `FieldError` and the `useFormField` hook: label, helper text and error message for any control, with `id` and ARIA attributes wired into the child and styling shared with the built-in fields.
 - Added `PasswordInput`: an `Input` with a show/hide toggle, controlled or uncontrolled visibility, `current-password` autocomplete by default, focus kept in the field when toggling, and screen reader announcements.
+- Added `NumberInput`: a `spinbutton` with a `number | null` value, commit on blur/Enter, `min`/`max` clamping, step snapping, arrow/Page/Home/End keys, press-and-hold `stacked` or `split` stepper buttons, `Intl.NumberFormat` formatting and locale-aware parsing, and a hidden input that submits the raw number.
 
 ### Fixed
 
