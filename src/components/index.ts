@@ -20,6 +20,7 @@ export * from './Divider';
 export * from './Dropdown';
 export * from './EmptyState';
 export * from './Feedback';
+export * from './FileUpload';
 export * from './Flex';
 export * from './FormField';
 export * from './Grid';
