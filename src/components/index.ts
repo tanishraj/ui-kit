@@ -49,6 +49,8 @@ export * from './Table';
 export * from './Text';
 export * from './TextArea';
 export * from './Toast';
+export * from './ToggleButton';
+export * from './ToggleGroup';
 export * from './TrendIndicator';
 export * from './Tooltip';
 export * from './Avatar';
