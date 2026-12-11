@@ -65,3 +65,14 @@ export const textStyles = cva('m-0 min-w-0', {
     truncate: false,
   },
 });
+
+// Default size and weight when Text renders a heading element.
+// Explicit `size` and `weight` props always win.
+export const textHeadingDefaults = {
+  h1: { size: '4xl', weight: 'bold' },
+  h2: { size: '3xl', weight: 'semibold' },
+  h3: { size: '2xl', weight: 'semibold' },
+  h4: { size: 'xl', weight: 'semibold' },
+  h5: { size: 'lg', weight: 'medium' },
+  h6: { size: 'md', weight: 'medium' },
+} as const;

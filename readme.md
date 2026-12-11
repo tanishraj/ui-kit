@@ -191,6 +191,8 @@ Most components follow a shared set of prop patterns where relevant:
 
 Not every component supports every prop. Use Storybook or the exported TypeScript types for the exact API.
 
+`Text` renders any element through `as`. For `h1`–`h6` it applies a default heading scale (h1 `4xl` bold, h2 `3xl` semibold, h3 `2xl` semibold, h4 `xl` semibold, h5 `lg` medium, h6 `md` medium); pass `size` or `weight` to override, e.g. `<Text as="h2" size="lg">` keeps the heading level with a smaller look.
+
 `Calendar` wraps `react-day-picker` with ui-kit styling, supports Day Picker selection modes such as `single`, `multiple`, and `range`, includes `shape="squared" | "circle"` for day cells, and can show month/year selectors with `captionLayout="dropdown"` plus optional `startMonth`/`endMonth` bounds.
 
 ## Development

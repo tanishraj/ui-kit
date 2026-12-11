@@ -18,6 +18,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Added the missing `--background-color-base` theme token (white in light mode, gray-950 in dark mode). `bg-base` previously generated no CSS, so `Accordion`, `Calendar`, `ConfirmationPopup` and `Radio` rendered with a transparent background.
 
+### Changed
+
+- `Text` rendered as `h1`–`h6` now applies a default heading scale (h1 `4xl` bold → h6 `md` medium). Explicit `size` and `weight` still override. Existing `<Text as="h1">`–`<Text as="h6">` usages without `size`/`weight` will render larger and bolder than before.
+
 ## [1.0.7] - 2026-06-13
 
 ### Added

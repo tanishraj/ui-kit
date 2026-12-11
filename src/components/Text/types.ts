@@ -15,6 +15,8 @@ export type TextTransform = RemoveNull<
 
 export type TextElement = ElementType;
 
+export type TextHeadingElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+
 export interface TextOwnProps extends RemoveNull<
   VariantProps<typeof textStyles>
 > {

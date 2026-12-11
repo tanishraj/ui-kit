@@ -56,6 +56,63 @@ describe('Text Component', () => {
     );
   });
 
+  it.each([
+    ['h1', 'text-4xl', 'font-bold'],
+    ['h2', 'text-3xl', 'font-semibold'],
+    ['h3', 'text-2xl', 'font-semibold'],
+    ['h4', 'text-xl', 'font-semibold'],
+    ['h5', 'text-lg', 'font-medium'],
+    ['h6', 'text-base', 'font-medium'],
+  ] as const)(
+    'applies the default heading scale for %s',
+    (element, sizeClass, weightClass) => {
+      render(<Text as={element}>Section title</Text>);
+
+      const heading = screen.getByRole('heading', {
+        level: Number(element.slice(1)),
+        name: 'Section title',
+      });
+
+      expect(heading).toHaveClass(sizeClass, weightClass);
+    },
+  );
+
+  it('lets explicit size and weight override heading defaults', () => {
+    render(
+      <Text as='h2' size='lg' weight='regular'>
+        Compact section
+      </Text>,
+    );
+
+    const heading = screen.getByRole('heading', { level: 2 });
+
+    expect(heading).toHaveClass('text-lg', 'font-regular');
+    expect(heading).not.toHaveClass('text-3xl', 'font-semibold');
+  });
+
+  it('keeps heading defaults for the prop that is not overridden', () => {
+    render(
+      <Text as='h1' tone='primary' weight='medium'>
+        Welcome back
+      </Text>,
+    );
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveClass(
+      'text-4xl',
+      'font-medium',
+      'text-primary',
+    );
+  });
+
+  it('keeps body defaults for non-heading elements', () => {
+    render(<Text as='p'>Paragraph text</Text>);
+
+    expect(screen.getByText('Paragraph text')).toHaveClass(
+      'text-base',
+      'font-regular',
+    );
+  });
+
   it('merges custom class names', () => {
     render(<Text className='tracking-wide'>Custom text</Text>);
 

@@ -32,6 +32,7 @@ const tones = [
 ] as const;
 const alignments = ['left', 'center', 'right', 'justify'] as const;
 const transforms = ['none', 'uppercase', 'lowercase', 'capitalize'] as const;
+const headings = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const;
 const elements = [
   'span',
   'p',
@@ -40,6 +41,7 @@ const elements = [
   'strong',
   'em',
   'small',
+  ...headings,
 ] as const;
 
 const meta: Meta<TextProps> = {
@@ -55,6 +57,8 @@ const meta: Meta<TextProps> = {
       description: {
         component: `
 Text is the typography primitive for rendering token-based text across the UI kit. Use it for semantic text elements with consistent size, weight, tone, alignment, and truncation styles.
+
+Headings: rendering \`as="h1"\` to \`as="h6"\` applies a default heading scale (h1 \`4xl\` bold, h2 \`3xl\` semibold, h3 \`2xl\` semibold, h4 \`xl\` semibold, h5 \`lg\` medium, h6 \`md\` medium). Pass \`size\` or \`weight\` to override either one, e.g. to keep the correct heading level while matching a smaller design.
         `.trim(),
       },
     },
@@ -81,7 +85,7 @@ Text is the typography primitive for rendering token-based text across the UI ki
       table: {
         category: 'Appearance',
         type: { summary: sizes.join(' | ') },
-        defaultValue: { summary: 'md' },
+        defaultValue: { summary: "'md', or the heading scale for h1–h6" },
       },
     },
     weight: {
@@ -90,7 +94,7 @@ Text is the typography primitive for rendering token-based text across the UI ki
       table: {
         category: 'Appearance',
         type: { summary: weights.join(' | ') },
-        defaultValue: { summary: 'regular' },
+        defaultValue: { summary: "'regular', or the heading scale for h1–h6" },
       },
     },
     tone: {
@@ -146,11 +150,9 @@ Text is the typography primitive for rendering token-based text across the UI ki
     as: 'span',
     children: 'Text example',
     italic: false,
-    size: 'md',
     tone: 'default',
     transform: 'none',
     truncate: false,
-    weight: 'regular',
   },
 };
 
@@ -216,6 +218,40 @@ export const Truncated: Story = {
       <Text truncate>
         This is a long text value that should gracefully truncate within a
         constrained container.
+      </Text>
+    </div>
+  ),
+};
+
+export const Headings: Story = {
+  render: () => (
+    <div className='grid w-[min(48rem,calc(100vw-4rem))] gap-4'>
+      {headings.map(heading => (
+        <div
+          className='grid grid-cols-[4rem_1fr] items-baseline gap-5'
+          key={heading}
+        >
+          <Text size='sm' tone='caption' weight='medium'>
+            {heading}
+          </Text>
+          <Text as={heading}>Account settings</Text>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const HeadingOverride: Story = {
+  name: 'Heading Override',
+  render: () => (
+    <div className='grid w-[min(36rem,calc(100vw-4rem))] gap-3'>
+      <Text as='h2' size='lg'>
+        Semantically h2, sized like body copy
+      </Text>
+      <Text as='p' tone='caption' size='sm'>
+        {
+          "as='h2' size='lg' keeps the document outline while matching the design."
+        }
       </Text>
     </div>
   ),
