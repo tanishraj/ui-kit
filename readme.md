@@ -104,6 +104,13 @@ Storybook is the source of truth for public component usage, variants, and examp
 - `Accordion`
 - `AnimatePresence`
 - `AnimatePresenceChild`
+- `Card`
+- `CardHeader`
+- `CardTitle`
+- `CardDescription`
+- `CardBody`
+- `CardFooter`
+- `CardMedia`
 - `ConfirmationPopup`
 - `Divider`
 - `Drawer`

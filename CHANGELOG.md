@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Documented component catalog and versioning policy.
 - Added `Spinner` component with `ring`, `dots` and `pulse` appearances, semantic variants, inverted mode, optional visible label, and reduced-motion support.
 - Added `Skeleton` component with `text`, `circle` and `rect` appearances, multi-line text, semantic tints, inverted mode, `pulse`/`wave`/`none` animations, and a `loading` wrapper that sizes the placeholder to its children.
+- Added `Card` with `CardHeader`, `CardTitle`, `CardDescription`, `CardBody`, `CardFooter` and `CardMedia`: `outline`/`filled`/`elevated` appearances, semantic variants, `sm`/`md`/`lg` spacing shared by every section, polymorphic `as`, and `interactive` hover/focus styles.
 
 ### Fixed
 
