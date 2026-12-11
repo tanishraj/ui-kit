@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Added `FormField`, `FieldHint`, `FieldError` and the `useFormField` hook: label, helper text and error message for any control, with `id` and ARIA attributes wired into the child and styling shared with the built-in fields.
 - Added `PasswordInput`: an `Input` with a show/hide toggle, controlled or uncontrolled visibility, `current-password` autocomplete by default, focus kept in the field when toggling, and screen reader announcements.
 - Added `NumberInput`: a `spinbutton` with a `number | null` value, commit on blur/Enter, `min`/`max` clamping, step snapping, arrow/Page/Home/End keys, press-and-hold `stacked` or `split` stepper buttons, `Intl.NumberFormat` formatting and locale-aware parsing, and a hidden input that submits the raw number.
+- Added layout primitives `Box`, `Flex`, `Stack`, `Grid`, `GridItem` and `Container`: polymorphic `as`, theme-scale spacing, and responsive `gap`, padding, `direction`, `columns` and spans (`{ base, sm, md, lg, xl, '2xl' }`). `Stack` adds dividers between children, `Grid` adds `minChildWidth` auto-fill columns, and `Container` caps width at a breakpoint size with a responsive gutter.
 
 ### Fixed
 
