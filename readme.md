@@ -133,6 +133,9 @@ Storybook is the source of truth for public component usage, variants, and examp
 
 ### Inputs and selection
 
+- `FormField`
+- `FieldHint`
+- `FieldError`
 - `Calendar`
 - `Checkbox`
 - `CheckboxGroup`
@@ -192,6 +195,8 @@ Most components follow a shared set of prop patterns where relevant:
 Not every component supports every prop. Use Storybook or the exported TypeScript types for the exact API.
 
 `Text` renders any element through `as`. For `h1`–`h6` it applies a default heading scale (h1 `4xl` bold, h2 `3xl` semibold, h3 `2xl` semibold, h4 `xl` semibold, h5 `lg` medium, h6 `md` medium); pass `size` or `weight` to override, e.g. `<Text as="h2" size="lg">` keeps the heading level with a smaller look.
+
+`FormField` adds a label, helper text and an error message to controls without built-in field props (`Rating`, `Calendar`, native elements, third-party or custom controls) and wires `id`, `aria-labelledby`, `aria-describedby`, `aria-invalid` and `aria-required` into its child. Custom controls nested deeper can call `useFormField()` and spread `controlProps`. `Input`, `TextArea`, `Select`, `Slider`, `Checkbox` and the group controls already take `label`, `caption`/`description` and `error` directly.
 
 `Calendar` wraps `react-day-picker` with ui-kit styling, supports Day Picker selection modes such as `single`, `multiple`, and `range`, includes `shape="squared" | "circle"` for day cells, and can show month/year selectors with `captionLayout="dropdown"` plus optional `startMonth`/`endMonth` bounds.
 
