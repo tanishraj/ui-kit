@@ -134,6 +134,9 @@ Storybook is the source of truth for public component usage, variants, and examp
 - `Breadcrumb`
 - `Button`
 - `ButtonGroup`
+- `ToggleButton`
+- `ToggleGroup`
+- `ToggleGroupItem`
 - `Dropdown`
 - `Link`
 
@@ -219,6 +222,8 @@ Not every component supports every prop. Use Storybook or the exported TypeScrip
 `FileUpload` is a file field with a drop zone and a list of selected files. Its value is a `File[]`; `accept` (native syntax), `minSize`, `maxSize` and `maxFiles` validate additions, rejected files are listed with the reason and passed to `onReject`, and `getFileState(file)` shows upload progress or errors per file. It doesn't upload anything itself. `Dropzone` is the drop area on its own, for custom file lists.
 
 `Switch` is a native checkbox with `role="switch"`, for settings that take effect immediately. It takes the same `label`, `description` and `error` props as `Checkbox`, adds `onCheckedChange(checked)`, `labelPosition="start"` with `fullWidth` for settings rows, `showIcons` so state isn't shown by colour alone, and `loading` to ignore toggles while a change is saved.
+
+`ToggleButton` is a `Button` that stays pressed (`aria-pressed`), with `pressed`/`defaultPressed` and `onPressedChange`. Unpressed toggles stay neutral; `variant` colours the pressed state. `ToggleGroup` with `ToggleGroupItem` children holds a set of them: `type="single"` is a radio group with a `string | null` value (arrow keys move the selection, `allowDeselect` lets the pressed item unpress), and `type="multiple"` is a group of independent toggles with a `string[]` value. One item is in the tab order at a time. Items join into a segmented control unless `attached={false}`.
 
 `Calendar` wraps `react-day-picker` with ui-kit styling, supports Day Picker selection modes such as `single`, `multiple`, and `range`, includes `shape="squared" | "circle"` for day cells, and can show month/year selectors with `captionLayout="dropdown"` plus optional `startMonth`/`endMonth` bounds.
 
