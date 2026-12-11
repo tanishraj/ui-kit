@@ -133,3 +133,19 @@
 @utility animate-spinner-dot {
   animation: spinner-dot 1.2s ease-in-out infinite both;
 }
+
+@layer utilities {
+  @keyframes skeleton-wave {
+    from {
+      transform: translateX(-100%);
+    }
+
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@utility animate-skeleton-wave {
+  animation: skeleton-wave 1.6s ease-in-out infinite;
+}

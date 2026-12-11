@@ -149,6 +149,7 @@ Storybook is the source of truth for public component usage, variants, and examp
 - `Feedback`
 - `ProgressBar`
 - `Rating`
+- `Skeleton`
 - `Spinner`
 - `Tooltip`
 - `TrendIndicator`
