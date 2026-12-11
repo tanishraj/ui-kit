@@ -1,12 +1,7 @@
-import {
-  type ChangeEvent,
-  type ReactNode,
-  useCallback,
-  useId,
-  useState,
-} from 'react';
+import { type ChangeEvent, useCallback, useId, useState } from 'react';
 
 import { cn } from '@/utils/classNames';
+import { firstWithContent, hasContent } from '@/utils/hasContent';
 
 import { Radio } from '../Radio/Radio';
 import {
@@ -79,12 +74,6 @@ const RadioGroupItem = ({
   );
 };
 
-function hasContent(value: ReactNode | undefined) {
-  return (
-    value !== undefined && value !== null && value !== false && value !== ''
-  );
-}
-
 export function RadioGroup({
   options,
   value,
@@ -110,8 +99,8 @@ export function RadioGroup({
   const isControlled = value !== undefined;
   const selectedValue = value ?? uncontrolledValue;
   const invalid =
-    Boolean(error) || ariaInvalid === true || ariaInvalid === 'true';
-  const helperText = error ?? description;
+    hasContent(error) || ariaInvalid === true || ariaInvalid === 'true';
+  const helperText = firstWithContent(error, description);
   const hasLabel = hasContent(label);
   const hasHelperText = hasContent(helperText);
   const describedByParts = [

@@ -15,7 +15,6 @@ import {
   getHelperTextId,
   getChipContent,
   getResolvedPlaceholder,
-  hasContent,
   isSelectInvalid,
   mergeDescribedBy,
 } from './shared.helpers';
@@ -101,8 +100,6 @@ describe('select shared helpers', () => {
   });
 
   it('detects content, invalid state, and described-by ids consistently', () => {
-    expect(hasContent(0)).toBe(true);
-    expect(hasContent('')).toBe(false);
     expect(getHelperTextId('status')).toBe('status-caption');
 
     expect(

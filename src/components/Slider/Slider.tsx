@@ -1,7 +1,6 @@
 import {
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
-  type ReactNode,
   useCallback,
   useEffect,
   useId,
@@ -11,6 +10,7 @@ import {
 } from 'react';
 
 import { cn } from '@/utils/classNames';
+import { firstWithContent, hasContent } from '@/utils/hasContent';
 
 import {
   sliderActiveTrackStyles,
@@ -102,9 +102,6 @@ const getPercentage = (value: number, min: number, max: number) =>
 
 const defaultFormatValue = (value: number) => value;
 
-const hasContent = (value: ReactNode | undefined) =>
-  value !== undefined && value !== null && value !== false && value !== '';
-
 const getClosestThumb = (
   value: number,
   startValue: number,
@@ -173,10 +170,10 @@ export function Slider({
       ? getPercentage(endValue, safeMin, safeMax)
       : getPercentage(startValue, safeMin, safeMax);
 
-  const helperText = error ?? caption;
+  const helperText = firstWithContent(error, caption);
   const captionId = `${generatedId}-caption`;
   const invalid =
-    Boolean(error) ||
+    hasContent(error) ||
     ariaInvalid === true ||
     ariaInvalid === 'true' ||
     ariaInvalid === 'grammar' ||

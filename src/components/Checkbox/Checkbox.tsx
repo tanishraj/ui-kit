@@ -12,6 +12,7 @@ import {
 import { Check, Minus } from 'lucide-react';
 
 import { cn } from '@/utils/classNames';
+import { firstWithContent, hasContent } from '@/utils/hasContent';
 
 import {
   checkboxCheckIconStyles,
@@ -73,12 +74,12 @@ export function Checkbox({
   const inputId = id ?? generatedId;
   const helperTextId = `${inputId}-description`;
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const invalid = Boolean(error) || restProps['aria-invalid'] === true;
-  const helperText = error ?? description;
-  const hasHelperText = Boolean(helperText);
+  const invalid = hasContent(error) || restProps['aria-invalid'] === true;
+  const helperText = firstWithContent(error, description);
+  const hasHelperText = hasContent(helperText);
   const describedByParts = [
     restProps['aria-describedby'],
-    helperText ? helperTextId : undefined,
+    hasHelperText ? helperTextId : undefined,
   ].filter(Boolean);
   const describedBy =
     describedByParts.length > 0 ? describedByParts.join(' ') : undefined;

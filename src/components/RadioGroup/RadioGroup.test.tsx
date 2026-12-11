@@ -132,3 +132,22 @@ describe('RadioGroup Component', () => {
     expect(screen.getAllByText('0')).toHaveLength(2);
   });
 });
+
+describe('RadioGroup empty error', () => {
+  it('falls back to the description when error is an empty string', () => {
+    render(
+      <RadioGroup
+        description='Choose exactly one team.'
+        error=''
+        label='Teams'
+        options={options}
+      />,
+    );
+
+    const group = screen.getByRole('group', { name: /teams/i });
+    const description = screen.getByText('Choose exactly one team.');
+
+    expect(group).toHaveAttribute('aria-describedby', description.id);
+    expect(group).not.toHaveAttribute('aria-invalid', 'true');
+  });
+});

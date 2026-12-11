@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { cn } from '@/utils/classNames';
+import { hasContent } from '@/utils/hasContent';
 
 import {
   inputCaptionStyles,
@@ -9,7 +10,7 @@ import {
   inputRootStyles,
 } from '../Input/Input.styles';
 import type { SelectSizes } from './types';
-import { getHelperTextId, hasContent } from './shared.helpers';
+import { getHelperTextId } from './shared.helpers';
 
 interface SelectFieldShellProps {
   children: ReactNode;

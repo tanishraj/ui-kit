@@ -133,3 +133,22 @@ describe('TextArea Component', () => {
     expect(field).not.toHaveClass('min-h-32');
   });
 });
+
+describe('TextArea empty error', () => {
+  it('falls back to the caption when error is an empty string', () => {
+    render(<TextArea caption='Helpful text' error='' label='Description' />);
+
+    const textarea = screen.getByLabelText(/description/i);
+    const caption = screen.getByText('Helpful text');
+
+    expect(textarea).toHaveAttribute('aria-describedby', caption.id);
+    expect(textarea).not.toHaveAttribute('aria-invalid', 'true');
+    expect(textarea).not.toHaveAttribute('aria-errormessage');
+  });
+
+  it('falls back to the character count when error and caption are empty', () => {
+    render(<TextArea caption='' error='' label='Bio' maxLength={10} />);
+
+    expect(screen.getByText('0 of 10 characters')).toBeInTheDocument();
+  });
+});

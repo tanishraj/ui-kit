@@ -1,6 +1,7 @@
-import { type ReactNode, type Ref, useCallback, useId, useRef } from 'react';
+import { type Ref, useCallback, useId, useRef } from 'react';
 
 import { cn } from '@/utils/classNames';
+import { firstWithContent, hasContent } from '@/utils/hasContent';
 
 import {
   radioContentStyles,
@@ -27,12 +28,6 @@ const assignRef = <T,>(ref: Ref<T> | undefined, value: T) => {
   ref.current = value;
 };
 
-function hasContent(value: ReactNode | undefined) {
-  return (
-    value !== undefined && value !== null && value !== false && value !== ''
-  );
-}
-
 export function Radio({
   ref,
   id,
@@ -55,8 +50,8 @@ export function Radio({
   const helperId = `${inputId}-description`;
   const inputRef = useRef<HTMLInputElement | null>(null);
   const invalid =
-    Boolean(error) || ariaInvalid === true || ariaInvalid === 'true';
-  const helperText = error ?? description;
+    hasContent(error) || ariaInvalid === true || ariaInvalid === 'true';
+  const helperText = firstWithContent(error, description);
   const hasLabel = hasContent(label);
   const hasHelperText = hasContent(helperText);
   const describedByParts = [

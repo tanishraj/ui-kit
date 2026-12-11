@@ -114,3 +114,15 @@ describe('Radio Component', () => {
     expect(screen.getAllByText('0')).toHaveLength(2);
   });
 });
+
+describe('Radio empty error', () => {
+  it('falls back to the description when error is an empty string', () => {
+    render(<Radio description='Helpful copy' error='' label='Option' />);
+
+    const radio = screen.getByRole('radio', { name: /option/i });
+    const description = screen.getByText('Helpful copy');
+
+    expect(radio).toHaveAttribute('aria-describedby', description.id);
+    expect(radio).not.toHaveAttribute('aria-invalid', 'true');
+  });
+});

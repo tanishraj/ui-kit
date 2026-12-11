@@ -116,3 +116,15 @@ describe('Input Component', () => {
     expect(screen.queryByRole('button', { name: /clear input/i })).toBeNull();
   });
 });
+
+describe('Input empty error', () => {
+  it('falls back to the caption when error is an empty string', () => {
+    render(<Input caption='Caption text' error='' label='Label' />);
+
+    const input = screen.getByLabelText(/label/i);
+    const caption = screen.getByText('Caption text');
+
+    expect(input).toHaveAttribute('aria-describedby', caption.id);
+    expect(input).not.toHaveAttribute('aria-invalid', 'true');
+  });
+});

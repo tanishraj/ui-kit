@@ -107,3 +107,37 @@ describe('Select', () => {
     expect(screen.getAllByText('0')).toHaveLength(2);
   });
 });
+
+describe('Select empty error', () => {
+  it('falls back to the caption when error is an empty string', () => {
+    render(
+      <Select
+        caption='Choose a status'
+        error=''
+        label='Status'
+        options={options}
+      />,
+    );
+
+    expect(screen.getByText('Choose a status')).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).not.toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
+  });
+
+  it('falls back to errorMsg when error is an empty string', () => {
+    render(
+      <Select
+        caption='Choose a status'
+        error=''
+        errorMsg='Selection required'
+        label='Status'
+        options={options}
+      />,
+    );
+
+    expect(screen.getByText('Selection required')).toBeInTheDocument();
+    expect(screen.queryByText('Choose a status')).not.toBeInTheDocument();
+  });
+});
