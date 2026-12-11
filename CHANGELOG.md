@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Standardized README structure for installation, usage, API, accessibility, CI, and release workflow.
 - Documented component catalog and versioning policy.
+- Added `Spinner` component with `ring`, `dots` and `pulse` appearances, semantic variants, inverted mode, optional visible label, and reduced-motion support.
 
 ## [1.0.7] - 2026-06-13
 

@@ -32,6 +32,7 @@ export * from './RadioGroup';
 export * from './Rating';
 export * from './Select';
 export * from './Slider';
+export * from './Spinner';
 export * from './Tabs';
 export * from './Table';
 export * from './Text';

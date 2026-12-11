@@ -113,3 +113,23 @@
 @utility duration-500 {
   --tw-animation-duration: 500ms;
 }
+
+@layer utilities {
+  @keyframes spinner-dot {
+    0%,
+    80%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.6);
+    }
+
+    40% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+@utility animate-spinner-dot {
+  animation: spinner-dot 1.2s ease-in-out infinite both;
+}
