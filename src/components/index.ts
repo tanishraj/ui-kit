@@ -18,6 +18,7 @@ export * from './Divider';
 export * from './Dropdown';
 export * from './EmptyState';
 export * from './Feedback';
+export * from './FormField';
 export * from './Input';
 export * from './Label';
 export * from './ListBox';
