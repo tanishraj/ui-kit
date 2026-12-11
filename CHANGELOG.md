@@ -13,6 +13,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Added `Spinner` component with `ring`, `dots` and `pulse` appearances, semantic variants, inverted mode, optional visible label, and reduced-motion support.
 - Added `Skeleton` component with `text`, `circle` and `rect` appearances, multi-line text, semantic tints, inverted mode, `pulse`/`wave`/`none` animations, and a `loading` wrapper that sizes the placeholder to its children.
 
+### Fixed
+
+- Added the missing `--background-color-base` theme token (white in light mode, gray-950 in dark mode). `bg-base` previously generated no CSS, so `Accordion`, `Calendar`, `ConfirmationPopup` and `Radio` rendered with a transparent background.
+
 ## [1.0.7] - 2026-06-13
 
 ### Added
