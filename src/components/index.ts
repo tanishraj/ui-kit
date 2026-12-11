@@ -43,6 +43,7 @@ export * from './Skeleton';
 export * from './Slider';
 export * from './Spinner';
 export * from './Stack';
+export * from './Switch';
 export * from './Tabs';
 export * from './Table';
 export * from './Text';
