@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-11
+
 ### Added
 
 - `Table` sorting, row selection, pagination and loading: `sortable` columns with `sortValue`/`sortFn` and `aria-sort` on the sorted header; a checkbox column with select-all (mixed state), `isRowSelectable` and `getRowLabel`; a pager with rows per page and an announced range; skeleton rows with `aria-busy`. Each works controlled or uncontrolled, with `manualSorting` and `manualPagination` + `rowCount` for server-side data. Also `appearance="plain"`, column `width`, and the standalone `TablePagination`.
