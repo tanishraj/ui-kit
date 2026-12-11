@@ -31,6 +31,7 @@ export * from './Radio';
 export * from './RadioGroup';
 export * from './Rating';
 export * from './Select';
+export * from './Skeleton';
 export * from './Slider';
 export * from './Spinner';
 export * from './Tabs';
