@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm trusted publishing (OIDC); no NPM_TOKEN needed
+  id-token: write # npm trusted publishing (OIDC), used when configured
 
 jobs:
   publish:
@@ -83,6 +83,8 @@ jobs:
           fi
 
       - name: Publish package
-        # Authenticates through the npm trusted publisher for this workflow
-        # and adds provenance automatically.
+        # Authenticates with the NPM_TOKEN repository secret. npm also tries
+        # the trusted publisher first when one is configured.
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --access public --tag "${{ steps.dist_tag.outputs.tag }}"

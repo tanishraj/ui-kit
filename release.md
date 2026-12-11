@@ -7,7 +7,7 @@ This repository uses GitHub Actions to publish the package to npm via the workfl
 ## 1) Prerequisites
 
 1. You have publish rights on npm.
-2. The package has a trusted publisher for this workflow (npmjs.com → package → `Settings` → `Trusted Publisher`: GitHub Actions, `tanishraj` / `ui-kit`, workflow `npm-publish.yml`). The workflow authenticates through GitHub OIDC, so no `NPM_TOKEN` secret is needed.
+2. The `NPM_TOKEN` repository secret holds a valid npm automation (or granular publish) token. If the package also has a trusted publisher for `npm-publish.yml`, npm uses that first.
 3. Your branch is clean and committed for the release.
 4. The package name in `package.json` is correct.
 
