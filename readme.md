@@ -101,6 +101,12 @@ Storybook is the source of truth for public component usage, variants, and examp
 
 ### Layout and overlays
 
+- `Box`
+- `Flex`
+- `Stack`
+- `Grid`
+- `GridItem`
+- `Container`
 - `Accordion`
 - `AnimatePresence`
 - `AnimatePresenceChild`
@@ -203,6 +209,8 @@ Not every component supports every prop. Use Storybook or the exported TypeScrip
 `PasswordInput` is an `Input` with a show/hide toggle. It accepts every Input prop except the trailing icon and clear options, supports controlled visibility (`visible` / `onVisibleChange`), defaults `autoComplete` to `current-password` (use `new-password` on sign-up), and announces visibility changes to screen readers.
 
 `NumberInput` is a `spinbutton` field whose value is a `number` (or `null`). Typed text commits on blur or Enter, clamped to `min`/`max`. Arrow keys and stepper buttons (`controls`: `stacked`, `split` or `none`) move by `step`, and Page Up/Down by `largeStep`. `formatOptions` and `locale` take `Intl.NumberFormat` settings for currency, percent and separators, and `name` submits the raw number through a hidden input.
+
+`Box`, `Flex`, `Stack`, `Grid`, `GridItem` and `Container` render any element through `as` and take padding from the theme spacing scale (`4` = `calc(var(--spacing) * 4)`). Spacing, `direction`, `columns` and spans are responsive: pass one value or one per breakpoint, mobile first, e.g. `<Grid columns={{ base: 1, md: 3 }} gap={6}>` or `<Stack direction={{ base: 'column', md: 'row' }}>`. `Stack` defaults to a column with `gap={4}` and can place a `divider` between children; `Grid` takes `minChildWidth` for auto-fill columns; `Container` caps width at a breakpoint size with a responsive side gutter.
 
 `Calendar` wraps `react-day-picker` with ui-kit styling, supports Day Picker selection modes such as `single`, `multiple`, and `range`, includes `shape="squared" | "circle"` for day cells, and can show month/year selectors with `captionLayout="dropdown"` plus optional `startMonth`/`endMonth` bounds.
 
