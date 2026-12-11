@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Added
+
+- `Table` sorting, row selection, pagination and loading: `sortable` columns with `sortValue`/`sortFn` and `aria-sort` on the sorted header; a checkbox column with select-all (mixed state), `isRowSelectable` and `getRowLabel`; a pager with rows per page and an announced range; skeleton rows with `aria-busy`. Each works controlled or uncontrolled, with `manualSorting` and `manualPagination` + `rowCount` for server-side data. Also `appearance="plain"`, column `width`, and the standalone `TablePagination`.
+- `--border-color-subtle` theme token (`border-subtle`): a light divider colour for dense layouts, in every theme and in dark mode.
+
+### Changed
+
+- `Table` look: white surface with light row dividers, a quiet sentence-case header, stripes on even rows that differ from the hover colour, tinted selected rows, tabular figures in right-aligned columns, and more room around the empty message. The table now scrolls inside its own area so the pager stays below it. Table parts take `ref` as a prop (React 19) instead of `forwardRef`.
+
+### Fixed
+
+- The Forest theme was missing `--background-color-base`, so `bg-base` rendered no background with it.
+
 ## [2.7.0] - 2026-12-11
 
 ### Added
