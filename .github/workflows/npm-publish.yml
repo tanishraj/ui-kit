@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write # npm trusted publishing (OIDC); no NPM_TOKEN needed
 
 jobs:
   publish:
@@ -30,6 +31,12 @@ jobs:
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
+
+      - name: Update npm for trusted publishing
+        # Trusted publishing needs npm 11.5.1+; Node 22 bundles npm 10.
+        run: |
+          npm install -g npm@^11.5.1
+          npm --version
 
       - name: Run lint
         run: npm run lint
@@ -76,9 +83,6 @@ jobs:
           fi
 
       - name: Publish package
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          npm config set //registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}
-          npm whoami
-          npm publish --access public --tag "${{ steps.dist_tag.outputs.tag }}"
+        # Authenticates through the npm trusted publisher for this workflow
+        # and adds provenance automatically.
+        run: npm publish --access public --tag "${{ steps.dist_tag.outputs.tag }}"

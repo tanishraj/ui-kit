@@ -7,8 +7,7 @@ This repository uses GitHub Actions to publish the package to npm via the workfl
 ## 1) Prerequisites
 
 1. You have publish rights on npm.
-2. You added the GitHub secret:
-   - `NPM_TOKEN` (`Settings` → `Secrets and variables` → `Actions`)
+2. The package has a trusted publisher for this workflow (npmjs.com → package → `Settings` → `Trusted Publisher`: GitHub Actions, `tanishraj` / `ui-kit`, workflow `npm-publish.yml`). The workflow authenticates through GitHub OIDC, so no `NPM_TOKEN` secret is needed.
 3. Your branch is clean and committed for the release.
 4. The package name in `package.json` is correct.
 
@@ -33,6 +32,7 @@ npm run test:coverage -- --run
 ```
 
 Note:
+
 - `vite build` may show `Unknown at rule: @theme` / `@utility` warnings from Tailwind CSS v4.
 - These are non-blocking in the current toolchain.
 
@@ -53,7 +53,7 @@ git push
 git push --tags
 ```
 
-4. Pushing `v*` tag automatically triggers release.
+4. Publish a GitHub Release for the tag, targeting `develop`. Publishing the release triggers the workflow; pushing a tag alone does not.
 5. Tag examples:
    - `v1.3.0` → publishes with dist-tag `latest`
    - `v1.3.0-beta.0` → publishes with dist-tag `next`
