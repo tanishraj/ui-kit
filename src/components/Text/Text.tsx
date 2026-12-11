@@ -2,8 +2,12 @@ import type { ElementType } from 'react';
 
 import { cn } from '@/utils/classNames';
 
-import { textStyles } from './Text.styles';
-import type { TextElement, TextProps } from './types';
+import { textHeadingDefaults, textStyles } from './Text.styles';
+import type { TextElement, TextHeadingElement, TextProps } from './types';
+
+const isHeadingElement = (element: unknown): element is TextHeadingElement =>
+  typeof element === 'string' &&
+  Object.prototype.hasOwnProperty.call(textHeadingDefaults, element);
 
 export function Text<TElement extends TextElement = 'span'>({
   align = 'left',
@@ -12,14 +16,19 @@ export function Text<TElement extends TextElement = 'span'>({
   className,
   italic = false,
   ref,
-  size = 'md',
+  size,
   tone = 'default',
   transform = 'none',
   truncate = false,
-  weight = 'regular',
+  weight,
   ...restProps
 }: TextProps<TElement>) {
   const Component = (as ?? 'span') as ElementType;
+  const headingDefaults = isHeadingElement(as)
+    ? textHeadingDefaults[as]
+    : undefined;
+  const resolvedSize = size ?? headingDefaults?.size ?? 'md';
+  const resolvedWeight = weight ?? headingDefaults?.weight ?? 'regular';
 
   return (
     <Component
@@ -29,11 +38,11 @@ export function Text<TElement extends TextElement = 'span'>({
         textStyles({
           align,
           italic,
-          size,
+          size: resolvedSize,
           tone,
           transform,
           truncate,
-          weight,
+          weight: resolvedWeight,
         }),
         className,
       )}
