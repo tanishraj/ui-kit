@@ -124,6 +124,7 @@ Storybook is the source of truth for public component usage, variants, and examp
 - `Popover`
 - `Portal`
 - `Table`
+- `TablePagination`
 - `Tabs`
 - `TabsList`
 - `Tab`
@@ -224,6 +225,8 @@ Not every component supports every prop. Use Storybook or the exported TypeScrip
 `Switch` is a native checkbox with `role="switch"`, for settings that take effect immediately. It takes the same `label`, `description` and `error` props as `Checkbox`, adds `onCheckedChange(checked)`, `labelPosition="start"` with `fullWidth` for settings rows, `showIcons` so state isn't shown by colour alone, and `loading` to ignore toggles while a change is saved.
 
 `ToggleButton` is a `Button` that stays pressed (`aria-pressed`), with `pressed`/`defaultPressed` and `onPressedChange`. Unpressed toggles stay neutral; `variant` colours the pressed state. `ToggleGroup` with `ToggleGroupItem` children holds a set of them: `type="single"` is a radio group with a `string | null` value (arrow keys move the selection, `allowDeselect` lets the pressed item unpress), and `type="multiple"` is a group of independent toggles with a `string[]` value. One item is in the tab order at a time. Items join into a segmented control unless `attached={false}`.
+
+`Table` renders `columns` and `data` as a data table. Mark columns `sortable` (with `sortValue` or `sortFn` for custom order), add `selectable` for a checkbox column with select-all, `pagination` for a pager, and `loading` for skeleton rows. Sort, selection, page and page size each work controlled or uncontrolled; `manualSorting` and `manualPagination` with `rowCount` leave the work to a server. `appearance="plain"` drops the bordered surface for use inside a `Card`, and `TablePagination` is the pager on its own for tables built from the `TableHeader`/`TableBody`/`TableRow`/`TableHead`/`TableCell` parts.
 
 `Calendar` wraps `react-day-picker` with ui-kit styling, supports Day Picker selection modes such as `single`, `multiple`, and `range`, includes `shape="squared" | "circle"` for day cells, and can show month/year selectors with `captionLayout="dropdown"` plus optional `startMonth`/`endMonth` bounds.
 

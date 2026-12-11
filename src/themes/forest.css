@@ -249,6 +249,7 @@
   --background-color-disabled: var(--neutral-200);
 
   /* Default Background + Inverted */
+  --background-color-base: var(--base-white);
   --background-color-default: var(--neutral-100);
   --background-color-default-hovered: var(--neutral-300);
   --background-color-default-pressed: var(--neutral-400);
@@ -357,6 +358,7 @@
   --border-color-danger: var(--danger-700);
   --border-color-ring: var(--primary-200);
   --border-color-disabled: var(--neutral-300);
+  --border-color-subtle: var(--neutral-200);
 }
 
 @layer base {
@@ -365,6 +367,7 @@
   }
 
   :root.dark {
+    --background-color-base: var(--neutral-950);
     color-scheme: dark;
 
     /* Disabled Background */
@@ -479,6 +482,7 @@
     --border-color-danger: var(--danger-300);
     --border-color-ring: var(--primary-500);
     --border-color-disabled: var(--neutral-700);
+    --border-color-subtle: var(--neutral-800);
   }
 }
 

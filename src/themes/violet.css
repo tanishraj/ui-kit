@@ -360,6 +360,7 @@
   --border-color-danger: var(--danger-700);
   --border-color-ring: var(--blue-300);
   --border-color-disabled: var(--neutral-300);
+  --border-color-subtle: var(--neutral-200);
 }
 
 @layer base {
@@ -485,6 +486,7 @@
     --border-color-danger: var(--danger-300);
     --border-color-ring: var(--blue-700);
     --border-color-disabled: var(--neutral-700);
+    --border-color-subtle: var(--neutral-800);
   }
 }
 
