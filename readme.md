@@ -141,6 +141,7 @@ Storybook is the source of truth for public component usage, variants, and examp
 - `CheckboxGroup`
 - `Input`
 - `PasswordInput`
+- `NumberInput`
 - `Radio`
 - `RadioGroup`
 - `Select`
@@ -200,6 +201,8 @@ Not every component supports every prop. Use Storybook or the exported TypeScrip
 `FormField` adds a label, helper text and an error message to controls without built-in field props (`Rating`, `Calendar`, native elements, third-party or custom controls) and wires `id`, `aria-labelledby`, `aria-describedby`, `aria-invalid` and `aria-required` into its child. Custom controls nested deeper can call `useFormField()` and spread `controlProps`. `Input`, `TextArea`, `Select`, `Slider`, `Checkbox` and the group controls already take `label`, `caption`/`description` and `error` directly.
 
 `PasswordInput` is an `Input` with a show/hide toggle. It accepts every Input prop except the trailing icon and clear options, supports controlled visibility (`visible` / `onVisibleChange`), defaults `autoComplete` to `current-password` (use `new-password` on sign-up), and announces visibility changes to screen readers.
+
+`NumberInput` is a `spinbutton` field whose value is a `number` (or `null`). Typed text commits on blur or Enter, clamped to `min`/`max`. Arrow keys and stepper buttons (`controls`: `stacked`, `split` or `none`) move by `step`, and Page Up/Down by `largeStep`. `formatOptions` and `locale` take `Intl.NumberFormat` settings for currency, percent and separators, and `name` submits the raw number through a hidden input.
 
 `Calendar` wraps `react-day-picker` with ui-kit styling, supports Day Picker selection modes such as `single`, `multiple`, and `range`, includes `shape="squared" | "circle"` for day cells, and can show month/year selectors with `captionLayout="dropdown"` plus optional `startMonth`/`endMonth` bounds.
 

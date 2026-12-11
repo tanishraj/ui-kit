@@ -22,6 +22,7 @@ export * from './FormField';
 export * from './Input';
 export * from './Label';
 export * from './ListBox';
+export * from './NumberInput';
 export * from './Link';
 export * from './MetricCard';
 export * from './Drawer';
