@@ -160,6 +160,7 @@ Storybook is the source of truth for public component usage, variants, and examp
 - `MultiSelectCompact`
 - `SelectWithApply`
 - `Slider`
+- `Switch`
 - `TextArea`
 
 ### Feedback and status
@@ -216,6 +217,8 @@ Not every component supports every prop. Use Storybook or the exported TypeScrip
 `Box`, `Flex`, `Stack`, `Grid`, `GridItem` and `Container` render any element through `as` and take padding from the theme spacing scale (`4` = `calc(var(--spacing) * 4)`). Spacing, `direction`, `columns` and spans are responsive: pass one value or one per breakpoint, mobile first, e.g. `<Grid columns={{ base: 1, md: 3 }} gap={6}>` or `<Stack direction={{ base: 'column', md: 'row' }}>`. `Stack` defaults to a column with `gap={4}` and can place a `divider` between children; `Grid` takes `minChildWidth` for auto-fill columns; `Container` caps width at a breakpoint size with a responsive side gutter.
 
 `FileUpload` is a file field with a drop zone and a list of selected files. Its value is a `File[]`; `accept` (native syntax), `minSize`, `maxSize` and `maxFiles` validate additions, rejected files are listed with the reason and passed to `onReject`, and `getFileState(file)` shows upload progress or errors per file. It doesn't upload anything itself. `Dropzone` is the drop area on its own, for custom file lists.
+
+`Switch` is a native checkbox with `role="switch"`, for settings that take effect immediately. It takes the same `label`, `description` and `error` props as `Checkbox`, adds `onCheckedChange(checked)`, `labelPosition="start"` with `fullWidth` for settings rows, `showIcons` so state isn't shown by colour alone, and `loading` to ignore toggles while a change is saved.
 
 `Calendar` wraps `react-day-picker` with ui-kit styling, supports Day Picker selection modes such as `single`, `multiple`, and `range`, includes `shape="squared" | "circle"` for day cells, and can show month/year selectors with `captionLayout="dropdown"` plus optional `startMonth`/`endMonth` bounds.
 
