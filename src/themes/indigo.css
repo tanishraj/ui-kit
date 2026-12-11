@@ -245,6 +245,9 @@
   --danger-900: #7f1d1d;
   --danger-950: #450a0a;
 
+  /* Base Background */
+  --background-color-base: var(--base-white);
+
   /* Disabled Background */
   --background-color-disabled: var(--neutral-200);
 
@@ -366,6 +369,9 @@
 
   :root.dark {
     color-scheme: dark;
+
+    /* Base Background */
+    --background-color-base: var(--gray-950);
 
     /* Disabled Background */
     --background-color-disabled: var(--neutral-800);
