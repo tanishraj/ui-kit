@@ -11,6 +11,7 @@ import {
 import { X } from 'lucide-react';
 
 import { cn } from '@/utils/classNames';
+import { firstWithContent, hasContent } from '@/utils/hasContent';
 
 import {
   inputCaptionStyles,
@@ -79,8 +80,8 @@ export function Input({
   );
   const isControlled = value !== undefined;
   const invalid =
-    Boolean(error) || ariaInvalid === true || ariaInvalid === 'true';
-  const helperText = error ?? caption;
+    hasContent(error) || ariaInvalid === true || ariaInvalid === 'true';
+  const helperText = firstWithContent(error, caption);
   const describedBy = [helperText ? captionId : undefined, ariaDescribedBy]
     .filter(Boolean)
     .join(' ');

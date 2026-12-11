@@ -109,3 +109,23 @@ describe('CheckboxGroup Component', () => {
     });
   });
 });
+
+describe('CheckboxGroup empty error', () => {
+  it('falls back to the description when error is an empty string', () => {
+    render(
+      <CheckboxGroup
+        description='Select all teams that should have access.'
+        error=''
+        label='Teams'
+        options={options}
+      />,
+    );
+
+    const description = screen.getByText(/should have access/i);
+
+    screen.getAllByRole('checkbox').forEach(checkbox => {
+      expect(checkbox).toHaveAttribute('aria-describedby', description.id);
+      expect(checkbox).not.toHaveAttribute('aria-invalid', 'true');
+    });
+  });
+});

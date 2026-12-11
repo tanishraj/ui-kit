@@ -13,6 +13,7 @@ import {
 } from 'react-select';
 
 import { cn } from '@/utils/classNames';
+import { firstWithContent, hasContent } from '@/utils/hasContent';
 
 import {
   inputClearButtonStyles,
@@ -27,9 +28,6 @@ import type {
   SelectSizes,
   SelectVariants,
 } from './types';
-
-export const hasContent = (value: ReactNode | undefined) =>
-  value !== undefined && value !== null && value !== false && value !== '';
 
 export const getHelperTextId = (id: string) => `${id}-caption`;
 
@@ -59,7 +57,8 @@ export const isSelectInvalid = ({
   error: ReactNode | undefined;
   errorMsg: ReactNode | undefined;
 }) =>
-  Boolean(error ?? errorMsg) ||
+  hasContent(error) ||
+  hasContent(errorMsg) ||
   ariaInvalid === true ||
   ariaInvalid === 'true' ||
   ariaInvalid === 'grammar' ||
@@ -120,17 +119,11 @@ export const buildHelperText = ({
   hideErrorMsg?: boolean;
   hintText?: ReactNode;
 }) => {
-  const normalizedError = error ?? errorMsg;
-
-  if (hasContent(normalizedError) && !hideErrorMsg) {
-    return normalizedError;
-  }
-
-  if (hasContent(caption)) {
-    return caption;
-  }
-
-  return hasContent(hintText) ? hintText : undefined;
+  return firstWithContent(
+    hideErrorMsg ? undefined : firstWithContent(error, errorMsg),
+    caption,
+    hintText,
+  );
 };
 
 interface BaseSelectComponentsOptions<

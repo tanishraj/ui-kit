@@ -7,6 +7,7 @@ import {
 } from 'react';
 
 import { cn } from '@/utils/classNames';
+import { firstWithContent, hasContent } from '@/utils/hasContent';
 
 import {
   textAreaCaptionStyles,
@@ -82,16 +83,16 @@ export function TextArea({
   const currentValue =
     value !== undefined ? getTextAreaValue(value) : uncontrolledValue;
   const invalid =
-    Boolean(error) || ariaInvalid === true || ariaInvalid === 'true';
+    hasContent(error) || ariaInvalid === true || ariaInvalid === 'true';
   const countLabel =
     typeof maxLength === 'number'
       ? `${currentValue.length} of ${maxLength} characters`
       : null;
-  const helperText = error ?? caption ?? countLabel;
+  const helperText = firstWithContent(error, caption, countLabel);
   const describedBy = [helperText ? captionId : undefined, ariaDescribedBy]
     .filter(Boolean)
     .join(' ');
-  const errorMessageId = error ? captionId : undefined;
+  const errorMessageId = hasContent(error) ? captionId : undefined;
 
   const setTextAreaRef = useCallback(
     (node: HTMLTextAreaElement | null) => {

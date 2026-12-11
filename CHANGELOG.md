@@ -14,10 +14,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Added `Skeleton` component with `text`, `circle` and `rect` appearances, multi-line text, semantic tints, inverted mode, `pulse`/`wave`/`none` animations, and a `loading` wrapper that sizes the placeholder to its children.
 - Added `Card` with `CardHeader`, `CardTitle`, `CardDescription`, `CardBody`, `CardFooter` and `CardMedia`: `outline`/`filled`/`elevated` appearances, semantic variants, `sm`/`md`/`lg` spacing shared by every section, polymorphic `as`, and `interactive` hover/focus styles.
 - Added `FormField`, `FieldHint`, `FieldError` and the `useFormField` hook: label, helper text and error message for any control, with `id` and ARIA attributes wired into the child and styling shared with the built-in fields.
+- Added `PasswordInput`: an `Input` with a show/hide toggle, controlled or uncontrolled visibility, `current-password` autocomplete by default, focus kept in the field when toggling, and screen reader announcements.
 
 ### Fixed
 
 - Added the missing `--background-color-base` theme token (white in light mode, gray-950 in dark mode). `bg-base` previously generated no CSS, so `Accordion`, `Calendar`, `ConfirmationPopup` and `Radio` rendered with a transparent background.
+- An empty `error` (`''`, `null` or `false`) no longer hides helper text. `Input`, `TextArea`, `Select` (and its variants), `Slider`, `Checkbox`, `CheckboxGroup`, `Radio` and `RadioGroup` now fall back to the caption or description (then `errorMsg`, hint or character count where they apply), and don't mark the field invalid. Previously `error=''` replaced the caption with nothing, which commonly happens with form libraries that reset errors to an empty string.
 
 ### Changed
 

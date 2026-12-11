@@ -103,3 +103,15 @@ describe('Checkbox Component', () => {
     expect(checkbox.nextElementSibling).not.toHaveClass('mt-0.5');
   });
 });
+
+describe('Checkbox empty error', () => {
+  it('falls back to the description when error is an empty string', () => {
+    render(<Checkbox description='Helpful copy' error='' label='Newsletter' />);
+
+    const checkbox = screen.getByRole('checkbox', { name: /newsletter/i });
+    const description = screen.getByText('Helpful copy');
+
+    expect(checkbox).toHaveAttribute('aria-describedby', description.id);
+    expect(checkbox).not.toHaveAttribute('aria-invalid', 'true');
+  });
+});

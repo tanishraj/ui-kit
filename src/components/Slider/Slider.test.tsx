@@ -130,3 +130,15 @@ describe('Slider Component', () => {
     expect(screen.getAllByText('0').length).toBeGreaterThan(1);
   });
 });
+
+describe('Slider empty error', () => {
+  it('falls back to the caption when error is an empty string', () => {
+    render(<Slider caption='Caption text' error='' max={10} value={5} />);
+
+    const slider = screen.getByRole('slider');
+    const caption = screen.getByText('Caption text');
+
+    expect(slider).toHaveAttribute('aria-describedby', caption.id);
+    expect(slider).not.toHaveAttribute('aria-invalid', 'true');
+  });
+});

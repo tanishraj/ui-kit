@@ -1,6 +1,7 @@
 import { type ChangeEvent, useCallback, useId, useState } from 'react';
 
 import { cn } from '@/utils/classNames';
+import { firstWithContent, hasContent } from '@/utils/hasContent';
 
 import { Checkbox } from '../Checkbox';
 import {
@@ -111,11 +112,11 @@ export function CheckboxGroup({
     useState<string[]>(defaultValue);
   const isControlled = value !== undefined;
   const selectedValue = value ?? uncontrolledValue;
-  const invalid = Boolean(error) || restProps['aria-invalid'] === true;
-  const helperText = error ?? description;
+  const invalid = hasContent(error) || restProps['aria-invalid'] === true;
+  const helperText = firstWithContent(error, description);
   const describedByParts = [
     restProps['aria-describedby'],
-    helperText ? helperId : undefined,
+    hasContent(helperText) ? helperId : undefined,
   ].filter(Boolean);
   const describedBy =
     describedByParts.length > 0 ? describedByParts.join(' ') : undefined;
