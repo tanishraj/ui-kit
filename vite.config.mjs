@@ -5,6 +5,27 @@ import dts from 'vite-plugin-dts';
 import tailwindcss from '@tailwindcss/vite';
 import cssInjectedByJsPlugin from 'vite-plugin-css-injected-by-js';
 
+// Marks every entry chunk as client code so React Server Components frameworks
+// (Next.js App Router) can import the library without a 'use client' wrapper.
+// Runs last so the directive stays first, ahead of the injected CSS; the extra
+// line is mirrored in the source map.
+const USE_CLIENT = "'use client';\n";
+
+function clientDirectivePlugin() {
+  return {
+    name: 'use-client-directive',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      for (const chunk of Object.values(bundle)) {
+        if (chunk.type !== 'chunk' || !chunk.isEntry) continue;
+        chunk.code = USE_CLIENT + chunk.code;
+        if (chunk.map) chunk.map.mappings = `;${chunk.map.mappings}`;
+      }
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -28,6 +49,7 @@ export default defineConfig({
       injectInto: 'css-in-js',
     }),
     cssInjectedByJsPlugin(),
+    clientDirectivePlugin(),
   ],
   resolve: {
     tsconfigPaths: true,

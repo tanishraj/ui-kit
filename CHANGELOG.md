@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [2.8.1] - 2026-12-12
+
+### Fixed
+
+- The bundle now starts with `'use client'`, so React Server Components frameworks such as the Next.js App Router can import components straight into server files. Before, the build failed with `createContext is not a function` unless the importing file had its own `'use client'`. Exported helpers (`cn`, `mergeRefs`) are now client-only too; Server Components that call them directly need their own copy.
+
 ## [2.8.0] - 2026-12-11
 
 ### Added
