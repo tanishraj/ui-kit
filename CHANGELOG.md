@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [2.8.2] - 2026-12-12
+
 ### Fixed
 
 - Server-rendered pages (Next.js App Router) no longer fail hydration when a `Modal`, `Drawer` or other `Portal` content starts open, or when a `Toaster` is rendered. `Portal` and `Toaster` now render nothing on the server and during hydration, then mount their portal straight after, so consumers no longer need `next/dynamic` with `ssr: false`.
