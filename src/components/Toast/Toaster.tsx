@@ -2,6 +2,7 @@ import { createPortal } from 'react-dom';
 import { Toaster as Sonner, type ToasterProps } from 'sonner';
 
 import { cn } from '@/utils/classNames';
+import { useIsClient } from '@/utils/useIsClient';
 
 import './Toaster.css';
 
@@ -13,6 +14,7 @@ export function Toaster({
   toastOptions,
   ...restProps
 }: ToasterProps) {
+  const isClient = useIsClient();
   const toasterContent = (
     <Sonner
       {...restProps}
@@ -25,8 +27,10 @@ export function Toaster({
     />
   );
 
-  if (typeof window === 'undefined') {
-    return toasterContent;
+  // Toasts only exist on the client. Rendering nothing on the server and
+  // during hydration keeps the first client render in step with the HTML.
+  if (!isClient) {
+    return null;
   }
 
   return createPortal(toasterContent, document.body);

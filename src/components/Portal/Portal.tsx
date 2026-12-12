@@ -1,6 +1,8 @@
 import { type FC, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 
+import { useIsClient } from '@/utils/useIsClient';
+
 export interface PortalProps {
   children: ReactNode;
   container?: HTMLElement | null | undefined;
@@ -40,8 +42,16 @@ export const Portal: FC<PortalProps> = ({
   containerRef,
   disabled = false,
 }) => {
+  // Nothing is portalled on the server or during hydration, so the first
+  // client render matches the server HTML; the portal mounts right after.
+  const isClient = useIsClient();
+
   if (disabled) {
     return <>{children}</>;
+  }
+
+  if (!isClient) {
+    return null;
   }
 
   const target = getPortalContainer({ container, containerId, containerRef });
