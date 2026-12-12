@@ -1,4 +1,5 @@
 import { render } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import type { PropsWithChildren } from 'react';
 import * as ReactDOM from 'react-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -73,5 +74,9 @@ describe('Toaster', () => {
       expect.anything(),
       document.body,
     );
+  });
+
+  it('renders nothing on the server so hydration matches', () => {
+    expect(renderToString(<Toaster />)).toBe('');
   });
 });

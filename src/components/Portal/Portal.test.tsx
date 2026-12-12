@@ -1,4 +1,6 @@
-import { createRef } from 'react';
+import { act, createRef } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
@@ -46,5 +48,37 @@ describe('Portal Component', () => {
     );
 
     expect(screen.getByTestId('wrapper')).toHaveTextContent('Inline content');
+  });
+});
+
+describe('Portal hydration', () => {
+  it('renders nothing on the server', () => {
+    expect(renderToString(<Portal>Server content</Portal>)).toBe('');
+  });
+
+  it('hydrates without a mismatch, then portals into the body', async () => {
+    const tree = (
+      <main>
+        <Portal>
+          <span>Hydrated portal</span>
+        </Portal>
+      </main>
+    );
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(tree);
+    document.body.appendChild(container);
+    const errors: unknown[] = [];
+
+    await act(async () => {
+      hydrateRoot(container, tree, {
+        onRecoverableError: error => errors.push(error),
+      });
+    });
+
+    expect(errors).toEqual([]);
+    expect(screen.getByText('Hydrated portal').parentElement).toBe(
+      document.body,
+    );
+    container.remove();
   });
 });

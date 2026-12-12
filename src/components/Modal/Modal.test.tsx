@@ -1,4 +1,6 @@
 import { Plus } from 'lucide-react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import {
   act,
@@ -295,5 +297,35 @@ describe('Modal Component', () => {
     expect(target).toHaveTextContent('Content');
     expect(target.querySelector('.isolate')).toHaveClass('absolute', 'inset-0');
     expect(target.querySelector('.isolate')).not.toHaveClass('fixed');
+  });
+});
+
+describe('Modal hydration', () => {
+  it('hydrates without a mismatch when it starts open', async () => {
+    const tree = (
+      <main>
+        <Modal open title='Server modal'>
+          Hello
+        </Modal>
+      </main>
+    );
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(tree);
+    document.body.appendChild(container);
+    const errors: unknown[] = [];
+
+    expect(container.innerHTML).toBe('<main></main>');
+
+    await act(async () => {
+      hydrateRoot(container, tree, {
+        onRecoverableError: error => errors.push(error),
+      });
+    });
+
+    expect(errors).toEqual([]);
+    expect(
+      screen.getByRole('dialog', { name: 'Server modal' }),
+    ).toBeInTheDocument();
+    container.remove();
   });
 });
